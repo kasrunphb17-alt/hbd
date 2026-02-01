@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      overflow-x: hidden;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-weight: 400;
+      margin-top: 0;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      animation: fadeIn 1.2s ease;
+    }
+    .photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 4px solid #ff9a9e;
+    }
+    .btn {
+      margin-top: 20px;
+      background: #ff6f91;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    .hidden { display: none; }
+    .slide { display: none; animation: fadeIn 0.8s ease; }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <audio autoplay loop muted id="bgm">
+        <!-- TARUH FILE LAGU DI FOLDER YANG SAMA DENGAN HTML INI -->
+        <!-- NAMA FILE BEBAS, ASAL FORMAT .mp3 -->
+        <source src="lagu.mp3" type="audio/mpeg">
+      </audio>
+
+      <div class="slide active">
+        <h1>Selamat Ulang Tahun</h1>
+        <h2>Semoga Hari Ini Baik untuk Kamu</h2>
+        <p>
+          Ini adalah ucapan sederhana.
+          Tidak membawa maksud apa pun,
+          selain menyampaikan niat baik.
+        </p>
+      </div>
+
+      <div class="slide">
+        <h1>Doa</h1>
+        <p>
+          Semoga kamu selalu diberi kesehatan,
+          dan kekuatan untuk menjalani hari-hari ke depan.
+        </p>
+      </div>
+
+      <div class="slide">
+        <h1>Harapan</h1>
+        <p>
+          Semoga langkah-langkahmu dipenuhi kejelasan,
+          dan hal-hal baik datang pada waktunya.
+        </p>
+      </div>
+
+      <div class="slide">
+        <h1>Ketenangan</h1>
+        <p>
+          Semoga hidup memperlakukanmu dengan lembut,
+          dan kamu selalu menemukan ruang untuk bernapas.
+        </p>
+      </div>
+
+      <div class="slide">
+        <h1>Penutup</h1>
+        <p>
+          Terima kasih untuk semua yang pernah ada.
+          Semoga kamu bahagia dengan jalanmu sendiri.
+        </p>
+      </div>
+
+      <button class="btn" onclick="nextSlide()">Lanjut</button>
+    </div>
+
+    <footer>
+      Dibuat dengan niat baik oleh <b>Nama Kamu</b>
+    </footer>
+  </div>
+
+  <script>
+    // Aktifkan suara setelah interaksi pertama (aturan browser)
+    // Atur volume biar halus & dewasa
+    const bgm = document.getElementById('bgm');
+    if (bgm) bgm.volume = 0.25;
+
+    document.body.addEventListener('click', () => {
+      const bgm = document.getElementById('bgm');
+      if (bgm) bgm.muted = false;
+    }, { once: true });
+
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    // Aktifkan suara setelah interaksi pertama
+    document.body.addEventListener('click', () => {
+      const bgm = document.getElementById('bgm');
+      if (bgm) bgm.muted = false;
+    }, { once: true });
+
+    function showMessage() {
+      document.getElementById('message').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
